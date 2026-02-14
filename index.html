@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* Basic reset */
+body, html {margin:0; padding:0; font-family:'Poppins',sans-serif; height:100vh; overflow:hidden;}
+
+/* Pages */
+.page {position:absolute; width:100%; height:100%; top:0; left:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; transition:opacity 0.5s;}
+
+/* Intro Page */
+#intro {background: linear-gradient(135deg,#ffe6f0,#ffb6c1); color:white;}
+#intro h1 {font-size:3rem; text-shadow:2px 2px 10px #ffb6c1;}
+#intro p {margin-top:10px; font-size:1.2rem;}
+#openIcon {font-size:50px; margin-top:30px; cursor:pointer; transition: transform 0.3s;}
+#openIcon:hover {transform:scale(1.2);}
+
+/* Valentine Page */
+#valentine {background: linear-gradient(135deg,#ffdce3,#ffb6c1); color:white; display:none;}
+#valentine h1 {font-size:2.5rem; margin-bottom:30px;}
+#valentine .btn {font-size:2rem; padding:20px 40px; border:none; border-radius:50px; margin:20px; cursor:pointer; transition:transform 0.3s;}
+#valentine .btn:hover {transform:scale(1.1);}
+#valentine .yes {background:#00ffae; color:black;}
+#valentine .no {background:#ff2e63; color:white;}
+
+/* Letter Page */
+#letter {background: linear-gradient(135deg,#ffe6f0,#ffb6c1); color:white; display:none; flex-direction:column; align-items:center; overflow-y:auto; padding:20px;}
+#letter h1 {font-size:2.5rem; margin-bottom:20px; text-shadow:2px 2px 10px #ffb6c1;}
+#letter .letter-content {max-width:90%; font-size:1.2rem; line-height:1.8; background: rgba(255,255,255,0.1); padding:20px; border-radius:20px; box-shadow:0 0 20px rgba(0,0,0,0.2); text-align:left;}
+
+/* Hearts */
+.heart {position:absolute; width:20px; height:20px; background: linear-gradient(to right,#ffc0cb,#fff0f5); transform:rotate(-45deg); border-radius:50%; opacity:0.7; animation:float 6s linear infinite;}
+.heart:before, .heart:after {content:""; position:absolute; width:20px; height:20px; border-radius:50%; background: linear-gradient(to right,#ffc0cb,#fff0f5);}
+.heart:before {top:-10px; left:0;}
+.heart:after {left:10px; top:0;}
+@keyframes float {
+  0% {transform: translateY(100vh) rotate(-45deg) scale(0.5); opacity:0.7;}
+  50% {opacity:1;}
+  100% {transform: translateY(-100px) rotate(-45deg) scale(1); opacity:0;}
+}
+
+/* Yes animation */
+.yes-pop {position:absolute; font-size:50px; font-weight:bold; animation:popAnim 1s forwards;}
+@keyframes popAnim {0%{transform:scale(0);}50%{transform:scale(2);}100%{transform:scale(3); opacity:0;}}
+
+/* Aww Text */
+.aww-text {position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:3rem; color:#fff0f5; text-shadow: 2px 2px 10px #ffb6c1;}
+</style>
+</head>
+<body>
+
+<!-- Intro Page -->
+<div id="intro" class="page">
+  <h1>Happy Valentine 💖</h1>
+  <p>This person wants to ask you something...</p>
+  <div id="openIcon" onclick="goValentine()">🔓</div>
+</div>
+
+<!-- Valentine Page -->
+<div id="valentine" class="page">
+  <h1>Will you be my Valentine? 😳</h1>
+  <div>
+    <button class="btn yes" onclick="clickedYes()">Yes</button>
+    <button class="btn no" onclick="clickedNo()">No</button>
+  </div>
+</div>
+
+<!-- Letter Page -->
+<div id="letter" class="page">
+  <h1>For You 💌</h1>
+  <div class="letter-content">
+    When I met you, it became one of the best days of my life. Your presence brought a peace and happiness I didn’t even know I needed. I know you are busy with your life, your dreams, and your responsibilities. Sometimes I said things the wrong way, and I am truly sorry for that. I never wanted to hurt you. I only ever wanted to be someone who makes you smile, someone who stands beside you, someone who supports you in every phase of life. You are special to me in a way words can’t fully explain. I don’t just like you — I deeply care about you. No matter what happens, I will always respect you, care for you, and wish happiness for you. You are someone I never wanted to lose. ❤️
+  </div>
+</div>
+
+<!-- Click sound -->
+<audio id="clickSound">
+  <source src="https://www.soundjay.com/button/sounds/button-16.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Create floating hearts
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left=Math.random()*100+"vw";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+// Open Valentine page
+function goValentine(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("valentine").style.display="flex";
+}
+
+// Click sound
+const sound = document.getElementById("clickSound");
+
+// Yes button
+function clickedYes(){
+  sound.play();
+  for(let i=0;i<40;i++){
+    const h = document.createElement("div");
+    h.classList.add("heart");
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+  }
+  const text = document.createElement("div");
+  text.classList.add("aww-text");
+  text.innerText="Awww Thank Youuu 🤭❤️";
+  document.body.appendChild(text);
+  setTimeout(()=>showLetter(),2500);
+}
+
+// No button
+function clickedNo(){
+  sound.play();
+  for(let i=0;i<50;i++){
+    const y = document.createElement("div");
+    y.classList.add("yes-pop");
+    y.innerText="YES";
+    y.style.left=Math.random()*100+"vw";
+    y.style.top=Math.random()*100+"vh";
+    document.body.appendChild(y);
+  }
+  setTimeout(()=>showLetter(),1500);
+}
+
+// Show letter page
+function showLetter(){
+  document.getElementById("valentine").style.display="none";
+  document.getElementById("letter").style.display="flex";
+}
+</script>
+
+</body>
+</html>
